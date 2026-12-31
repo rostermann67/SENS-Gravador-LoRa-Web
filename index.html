@@ -1,16 +1,43 @@
 <!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS | LoRa RV09.0</title>
+<title>SENS | LoRa RV09.0.1</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
 <style>
-body{background:#edf3f8;color:#173456;font:17px/1.55 system-ui;margin:6vh auto;padding:0 18px;max-width:760px}
+body{background:#edf3f8;color:#173456;font:17px/1.55 system-ui;margin:6vh auto;padding:0 18px;max-width:980px}
 header,article{border-radius:14px;padding:22px;margin:12px auto;background:white}
 header{background:#123456;color:white}small{color:#87e4cc;letter-spacing:2px}h1{margin:6px 0}
 article{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
 button{background:#006958;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;font-weight:bold}
 </style>
-<header><small>SENS • BANCADA RV09.0</small><h1>Gravador LoRa</h1>ESP32 clássico · 4 MB · Ra-02 · 433,92 MHz</header>
+<header><small>SENS • BANCADA RV09.0.1</small><h1>Gravador LoRa</h1>ESP32 clássico · 4 MB · Ra-02 · 433,92 MHz</header>
+<style>
+section{background:white;border-radius:14px;padding:20px;margin:16px 0}
+h2,h3{margin:0}#cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:8px}
+#cards div{background:#edf5f7;padding:12px;border-radius:8px;font-size:14px}
+b{display:block;font-size:21px;color:#006958}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+td,th{text-align:left;padding:9px;border-bottom:1px solid #dfe9ef}
+th{background:#123456;color:white;position:sticky;top:0}
+.scroll{overflow:auto;max-height:325px}
+button:disabled{opacity:.4;cursor:default}
+#estado{color:#975016;font-weight:bold}p,summary{font-size:15px}
+summary{cursor:pointer;font-weight:bold}
+</style>
+<section><h2>Monitor do gateway</h2>
+<p>Grave as três placas na RV09.0.1. Deixe o SENS-03 no USB e feche o console de gravação. Ligue o repetidor e o nó com as antenas conectadas.</p>
+<button id="usb">Conectar gateway</button> <button id="csv" disabled>Baixar CSV</button>
+<p id="estado" role="status">USB desconectado</p>
+<p id="equip">Aguardando equipamentos</p>
+<div id="cards"></div>
+<p id="rota">O nó alterna entre transmissão direta e via repetidor a cada 15 s.</p>
+<h3>Histórico de recepção</h3>
+<div class="scroll"><table><thead><tr><th>Hora local</th><th>Seq.</th><th>Rota</th><th>Tent.</th><th>RSSI / SNR</th><th>RTT anterior</th><th>Evento</th></tr></thead><tbody id="log"></tbody></table></div>
+<details><summary>Como interpretar</summary>
+<p>Contadores da sessão atual desde a primeira sequência observada. Lacunas são sequências ausentes entre pacotes recebidos, inclusive possíveis falhas de USB. Uma retransmissão já entregue conta como duplicata. O RTT é informado pelo nó no pacote seguinte e mede a última tentativa da sequência anterior. Sem ACK significa que o nó não recebeu confirmação.</p>
+<p>RSSI em dBm e SNR em dB medidos no gateway. Via repetidor, o primeiro salto aparece abaixo dos indicadores. A tabela mostra as últimas 100 recepções e o CSV as últimas 10 mil desde a conexão. Exporte antes de reconectar.</p></details></section>
+<h2>Gravar placas</h2>
 <p>Use Chrome ou Edge no computador. Conecte uma placa por vez e confirme a função. A gravação substitui o firmware e pode apagar dados. Faça backup antes. Conecte a antena antes de energizar.</p>
-<article><strong>SENS-03 · Gateway serial</strong><esp-web-install-button manifest="3.json"><button slot=activate>Gravar 03</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
-<article><strong>SENS-02 · Repetidor</strong><esp-web-install-button manifest="2.json"><button slot=activate>Gravar 02</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
-<article><strong>SENS-01 · Nó remoto</strong><esp-web-install-button manifest="1.json"><button slot=activate>Gravar 01</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
-<p>No console do nó, use 115200 baud. Envie <b>D</b> para teste direto, <b>R</b> para passar pelo repetidor ou <b>P</b> para parar.</p></html>
+<article><strong>SENS-03 · Gateway serial</strong><esp-web-install-button manifest="3-0901.json"><button slot=activate>Gravar 03</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<article><strong>SENS-02 · Repetidor</strong><esp-web-install-button manifest="2-0901.json"><button slot=activate>Gravar 02</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<article><strong>SENS-01 · Nó remoto</strong><esp-web-install-button manifest="1-0901.json"><button slot=activate>Gravar 01</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<p>O nó transmite automaticamente. No console do nó a 115200 baud, D fixa a rota direta, R usa o repetidor, A alterna e P pausa até novo comando ou reinício.</p>
+<script src="monitor-0901.js"></script></html>
