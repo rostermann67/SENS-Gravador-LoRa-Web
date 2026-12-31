@@ -26,7 +26,7 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 </style>
 <header><small>SENS &nbsp; / &nbsp; RV09.1 &nbsp; • &nbsp; 433,92 MHz</small>
 <div class="flex"><h1>LoRa · Monitor ambiental</h1><button id="usb">Conectar gateway</button></div><div id="status" role="status">USB desconectado · Use Chrome ou Edge no computador</div></header>
-<section><div class="flex"><h2>Nó 01 · BMP180</h2><a href="gravar.html">Gravar as três placas →</a></div>
+<section><div class="flex"><h2>Nó 01 · BMP180</h2><a href="gravar.html">Gravar placas · 03 atualizado →</a></div>
 <p>Conecte o BMP180 ao nó 01 · 3,3 V · GND · SDA 21 · SCL 22. Mantenha só o gateway 03 conectado ao computador.</p>
 <div class="sensores"><div>Temperatura<b id="temp">—</b></div><div>Pressão absoluta<b id="press">—</b></div><div>Serial do nó<b id="serial">—</b></div></div>
 <p id="sample">Aguardando recepção LoRa</p></section>
@@ -40,11 +40,11 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 <label>Chave SENS, se exigida<input id="key" type="password" autocomplete="new-password"></label></div>
 <p><label><input type="checkbox" id="auth"> Autorizo enviar as próximas medições deste nó à implantação informada.</label></p>
 <button id="enable" class="main" disabled>Ativar envio à INT10</button>
-<p id="result" role="status"></p>
+<p>Depois de enviar, o monitor limpa a senha, a chave e a autorização. Para corrigir os dados, pressione EN no 03 e configure de novo.</p><p id="result" role="status"></p>
 <p>Para interromper e limpar a configuração, reinicie o gateway com EN. Para trocar de rede ou destino, reinicie e configure novamente.</p></details></section>
 <section><h2>Configuração do ensaio</h2>
 <div id="current">Aguardando perfil do SENS-03</div>
-<div id="form"></div>
+<div id="form"></div><p id="diff" style="color:#944900"></p>
 <div class="flex"><div><button class="main" id="apply" disabled>Aplicar e iniciar ensaio</button> <button id="pause" disabled>Pausar</button></div><button id="csv" disabled>Baixar CSV dos ensaios</button></div>
 <p id="notice" role="status"></p>
 <div id="confirm"></div>
@@ -56,4 +56,4 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 <section><h2>Comparação de ensaios</h2><div class="scroll"><table><thead><tr><th>Sessão</th><th>Perfil · dBm / SF / kHz / CR / s</th><th>Rota</th><th>Direta</th><th>Via 02</th><th>RTT médio</th><th>Resultado</th></tr></thead><tbody id="runs"></tbody></table></div></section>
 <section><h2>Histórico de recepção</h2><p>Últimos 100 ciclos. O CSV inclui os ciclos desta página desde a abertura. Exporte antes de recarregar.</p>
 <div class="scroll"><table><thead><tr><th>Hora local</th><th>Sessão</th><th>Seq.</th><th>Rota</th><th>Tent.</th><th>RSSI / SNR no 03</th><th>RTT</th><th>Evento</th><th>°C</th><th>hPa</th><th>INT10</th></tr></thead><tbody id="log"></tbody></table></div></section>
-<a href="../">Voltar à bancada RV09.0.2</a><script src="monitor.js"></script></html>
+<a href="../">Voltar à bancada RV09.0.2</a><script src="monitor-0911.js"></script></html>

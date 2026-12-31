@@ -21,9 +21,9 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 #status{color:#b9e8ff}#notice{color:#90490a;font-weight:600}#current{color:#006454;font-weight:bold}
 @media(max-width:640px){body{padding:8px}section,header{padding:14px}button{padding:8px}}
 </style>
-<header><small>SENS / RV09.1</small><h1>Gravar LoRa + BMP180</h1>Grave os três papéis na mesma versão.</header><section><details open><summary>Gravar as três placas · obrigatório na primeira atualização</summary>
-<p>ESP32 clássico 4 MB + Ra-02. Conecte as antenas antes de ligar. Faça backup, pois a gravação substitui o firmware e pode apagar dados. Grave 02, 01 e por último 03. Feche o console e volte ao monitor para conectar o gateway.</p>
-<article><strong>SENS-03 · Gateway Wi-Fi</strong><esp-web-install-button manifest="3.json"><button slot=activate>Gravar 03</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<header><small>SENS / RV09.1</small><h1>Gravar LoRa + BMP180</h1>Já usa a RV09.1? Atualize somente o gateway 03. Mantenha 01 e 02 na RV09.1.</header><section><details open><summary>Escolha a placa</summary>
+<p>ESP32 clássico 4 MB + Ra-02. Conecte as antenas antes de ligar. Faça backup, pois a gravação substitui o firmware e pode apagar dados. Na primeira montagem, grave 02, 01 e por último 03. Feche o console e volte ao monitor para conectar o gateway.</p>
+<article><strong>SENS-03 · Gateway Wi-Fi · RV09.1.1</strong><esp-web-install-button manifest="3-0911.json"><button slot=activate>Gravar 03</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
 <article><strong>SENS-02 · Repetidor</strong><esp-web-install-button manifest="2.json"><button slot=activate>Gravar 02</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
 <article><strong>SENS-01 · Nó remoto</strong><esp-web-install-button manifest="1.json"><button slot=activate>Gravar 01</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
 </details></section>

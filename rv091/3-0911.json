@@ -1,0 +1,1 @@
+{"name":"SENS-03 Gateway Wi-Fi","version":"RV09.1.1","builds":[{"chipFamily":"ESP32","parts":[{"path":"../bin/SENS-03-0911.bin","offset":0}]}]}
