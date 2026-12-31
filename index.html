@@ -1,0 +1,16 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENS | LoRa RV09.0</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10.1.1/dist/web/install-button.js?module"></script>
+<style>
+body{background:#edf3f8;color:#173456;font:17px/1.55 system-ui;margin:6vh auto;padding:0 18px;max-width:760px}
+header,article{border-radius:14px;padding:22px;margin:12px auto;background:white}
+header{background:#123456;color:white}small{color:#87e4cc;letter-spacing:2px}h1{margin:6px 0}
+article{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+button{background:#006958;color:white;border:0;padding:12px 22px;border-radius:8px;cursor:pointer;font-weight:bold}
+</style>
+<header><small>SENS • BANCADA RV09.0</small><h1>Gravador LoRa</h1>ESP32 clássico · 4 MB · Ra-02 · 433,92 MHz</header>
+<p>Use Chrome ou Edge no computador. Conecte uma placa por vez e confirme a função. A gravação substitui o firmware e pode apagar dados. Faça backup antes. Conecte a antena antes de energizar.</p>
+<article><strong>SENS-03 · Gateway serial</strong><esp-web-install-button manifest="3.json"><button slot=activate>Gravar 03</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<article><strong>SENS-02 · Repetidor</strong><esp-web-install-button manifest="2.json"><button slot=activate>Gravar 02</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<article><strong>SENS-01 · Nó remoto</strong><esp-web-install-button manifest="1.json"><button slot=activate>Gravar 01</button><span slot=unsupported>Web Serial indisponível</span></esp-web-install-button></article>
+<p>No console do nó, use 115200 baud. Envie <b>D</b> para teste direto, <b>R</b> para passar pelo repetidor ou <b>P</b> para parar.</p></html>
