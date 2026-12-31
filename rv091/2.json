@@ -1,0 +1,1 @@
+{"name":"SENS-02 Repetidor","version":"RV09.1","builds":[{"chipFamily":"ESP32","parts":[{"path":"../bin/SENS-02-091.bin","offset":0}]}]}
