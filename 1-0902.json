@@ -1,0 +1,1 @@
+{"name":"SENS-01 Nó remoto","version":"RV09.0.2","builds":[{"chipFamily":"ESP32","parts":[{"path":"bin/SENS-01-0902.bin","offset":0}]}]}

@@ -1,0 +1,1 @@
+{"name":"SENS-03 Gateway serial","version":"RV09.0.2","builds":[{"chipFamily":"ESP32","parts":[{"path":"bin/SENS-03-0902.bin","offset":0}]}]}
