@@ -30,22 +30,30 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 <p>Conecte o BMP180 ao nó 01 · 3,3 V · GND · SDA 21 · SCL 22. Mantenha só o gateway 03 conectado ao computador.</p>
 <div class="sensores"><div>Temperatura<b id="temp">—</b></div><div>Pressão absoluta<b id="press">—</b></div><div>Serial do nó<b id="serial">—</b></div></div>
 <p id="sample">Aguardando recepção LoRa</p></section>
-<section><h2>Plataforma INT10 · opcional</h2><p id="net">Monitor local</p><strong id="ack"></strong>
-<details><summary>Configurar envio pelo gateway</summary>
-<p>Para bancada isolada. Use uma implantação de teste da BASE03 com acesso pelo dispositivo. Confira o serial acima antes de ativar. A senha e a chave vão pela USB ao gateway. Ativar inicia o envio temporário. Para manter após reiniciar, salve em Operação autônoma. Fechar a página não interrompe o envio.</p>
+<div id="progress" role="status" hidden style="position:sticky;top:0;z-index:1;background:#fff4cf;color:#16334c;padding:12px;border-radius:8px;margin-bottom:10px;font-weight:600"></div><section><h2>Configuração do gateway</h2>
+<p><label><input type="checkbox" id="tempOnly"> Testar sem salvar</label></p>
+<p id="guide">Para configurar tudo de uma vez, escolha o perfil e use Salvar e ativar INT10 abaixo. Mantenha o USB conectado até aparecer “Salvo no gateway”. A memória do ESP32 não é criptografada.</p>
+<div id="current">Aguardando perfil do SENS-03</div>
+<div id="form"></div><p id="diff" style="color:#944900"></p>
+<div class="flex"><div><button class="main" id="apply" disabled>Aplicar e salvar perfil</button> <button id="pause" disabled>Pausar</button></div><button id="csv" disabled>Baixar CSV dos ensaios</button></div>
+<p id="notice" role="status"></p>
+<div id="confirm"></div>
+<details><summary>Como funciona a recuperação</summary><p>O gateway envia o perfil a cada ciclo em SF9, BW 125 kHz, CR 4/5 e 2 dBm. Os rádios retornam ao controle após cada teste. A mudança exige evidência dos três rádios e uma ida e volta confirmada em até três ciclos. Se falhar ou se houver três ciclos consecutivos sem confirmação completa, o gateway volta ao perfil anterior e depois ao padrão se necessário. Ao reiniciar, o 03 atualizado tenta o perfil salvo. A pausa aguarda o ciclo em curso.</p><p>Somente bancada isolada, sem autenticação. Confira limites de potência irradiada, banda e tempo de ocupação permitidos antes de transmitir. Desconectar o navegador mantém o gateway operando.</p></details></section><section><h2>Plataforma INT10 · opcional</h2><p id="net">Monitor local</p><strong id="ack"></strong>
+<details><summary>Configurar Wi-Fi e envio à INT10</summary>
+<p>Para bancada isolada. Use uma implantação de teste da BASE03 com acesso pelo dispositivo. Confira o serial acima antes de ativar. A senha e a chave vão pela USB ao gateway. O botão aplica também o perfil selecionado acima. Mantenha o USB conectado até a confirmação. Fechar a página não interrompe o envio.</p>
 <button disabled id="scan">Buscar redes</button> <span id="found"></span><datalist id="redes"></datalist><div class="cred">
 <label>Wi-Fi 2,4 GHz<input list="redes" id="ssid" autocomplete="off"></label>
 <label>Senha do Wi-Fi<input id="pass" type="password" autocomplete="new-password"></label>
 <label>URL do Apps Script /exec<input id="url" type="url" autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec"></label>
 <label>Chave SENS, se exigida<input id="key" type="password" autocomplete="new-password"></label></div>
 <p><label><input type="checkbox" id="auth"> Autorizo enviar as medições deste nó e os diagnósticos da rota, inclusive sem leitura, à implantação informada.</label></p>
-<button id="enable" class="main" disabled>Ativar envio à INT10</button>
+<button id="enable" class="main" disabled>Salvar e ativar INT10</button>
 <p>Depois de enviar, o monitor limpa a senha, a chave e a autorização. Para trocar a configuração ativa use Desativar envio e limpar rede.</p><p id="result" role="status"></p>
 </details></section>
 <section><h2>Operação autônoma · Gateway 03</h2>
 <p id="diag">Conecte o 03 com RV09.1.3 pelo USB.</p><p id="saved"></p>
-<p>Aplique o perfil e aguarde a confirmação dos rádios. Para enviar à INT10, aguarde OK_REGISTRADO. Salvar mantém o perfil ativo e o envio autorizado após falta de energia. A memória NVS não é criptografada.</p>
-<button class="main" disabled id="save">Salvar configurações</button>
+<details><summary>Opções avançadas</summary><p>Para guardar manualmente todo o estado ativo, inclusive um teste temporário, confira o perfil e o envio antes de confirmar.</p>
+<button disabled id="save">Salvar estado ativo</button></details>
 <strong id="mem" role="status"></strong>
 <details><summary>Manutenção pelo celular e restauração</summary>
 <p>Defina uma senha exclusiva de 12 a 63 caracteres ASCII sem espaços. No 03 já ligado, segure BOOT por 4 segundos e solte. Conecte o celular à rede SENS-03-Manutencao e abra http://192.168.4.1 sem usar dados móveis. A coleta para durante a manutenção. O 03 reinicia ao sair ou após 10 minutos. É possível alterar o perfil e a rede de um envio já salvo.</p>
@@ -53,13 +61,7 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 <button disabled id="setap">Definir senha</button><p>Os comandos abaixo reiniciam o 03 e descartam alterações temporárias.</p>
 <button disabled id="offnet">Desativar envio e limpar rede</button>
 <button disabled id="reset">Restaurar padrão de fábrica</button></details></section>
-<section><h2>Configuração do ensaio</h2>
-<div id="current">Aguardando perfil do SENS-03</div>
-<div id="form"></div><p id="diff" style="color:#944900"></p>
-<div class="flex"><div><button class="main" id="apply" disabled>Aplicar e iniciar ensaio</button> <button id="pause" disabled>Pausar</button></div><button id="csv" disabled>Baixar CSV dos ensaios</button></div>
-<p id="notice" role="status"></p>
-<div id="confirm"></div>
-<details><summary>Como funciona a recuperação</summary><p>O gateway envia o perfil a cada ciclo em SF9, BW 125 kHz, CR 4/5 e 2 dBm. Os rádios retornam ao controle após cada teste. A mudança exige evidência dos três rádios e uma ida e volta confirmada em até três ciclos. Se falhar ou se houver três ciclos consecutivos sem confirmação completa, o gateway volta ao perfil anterior e depois ao padrão se necessário. Ao reiniciar, o 03 atualizado tenta o perfil salvo. A pausa aguarda o ciclo em curso.</p><p>Somente bancada isolada, sem autenticação. Confira limites de potência irradiada, banda e tempo de ocupação permitidos antes de transmitir. Desconectar o navegador mantém o gateway operando.</p></details></section>
+
 <section><h2>Monitor do gateway</h2><div id="metrics"></div>
 <div id="last">Aguardando ciclo completo</div>
 <div class="scroll"><table><thead><tr><th>Enlace</th><th>Recebidos / base</th><th>Entrega</th><th>RSSI mín.</th><th>Médio</th><th>Máx.</th><th>SNR médio</th></tr></thead><tbody id="links"></tbody></table></div>
@@ -67,4 +69,4 @@ summary{font-weight:bold;cursor:pointer}article{padding:10px 0;border-top:1px so
 <section><h2>Comparação de ensaios</h2><div class="scroll"><table><thead><tr><th>Sessão</th><th>Perfil · dBm / SF / kHz / CR / s</th><th>Rota</th><th>Direta</th><th>Via 02</th><th>RTT médio</th><th>Resultado</th></tr></thead><tbody id="runs"></tbody></table></div></section>
 <section><h2>Histórico de recepção</h2><p>Últimos 100 ciclos. O CSV inclui os ciclos desta página desde a abertura. Exporte antes de recarregar.</p>
 <div class="scroll"><table><thead><tr><th>Hora local</th><th>Sessão</th><th>Seq.</th><th>Rota</th><th>Tent.</th><th>RSSI / SNR no 03</th><th>RTT</th><th>Evento</th><th>°C</th><th>hPa</th><th>INT10</th></tr></thead><tbody id="log"></tbody></table></div></section>
-<a href="../">Voltar à bancada RV09.0.2</a><script src="monitor-0913.js"></script></html>
+<a href="../">Voltar à bancada RV09.0.2</a><script src="monitor-0913-auto.js"></script></html>
